@@ -1,0 +1,14 @@
+{
+  "name": "fintual-portfolio",
+  "version": "1.0.0",
+  "description": "Módulo de portafolio con rebalanceo según asignación objetivo",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "example": "node example.ts"
+  }
+}
