@@ -63,10 +63,15 @@ export class Portfolio {
       // Ignoro diferencias bajo el mínimo (o bajo 1 centavo).
       if (Math.abs(diferencia) < Math.max(montoMinimo, 0.01)) continue;
 
+      // Si el peso objetivo es 0 vendo exacto lo que tengo, y nunca vendo más de lo que hay.
+      const tengo = this.#cantidades.get(simbolo) ?? 0;
+      let acciones = redondear(Math.abs(diferencia) / precio, 6);
+      if (diferencia < 0) acciones = (this.#pesos.get(simbolo) ?? 0) === 0 ? tengo : Math.min(acciones, tengo);
+
       ordenes.push({
         simbolo,
         tipo: diferencia > 0 ? 'COMPRA' : 'VENTA',
-        acciones: redondear(Math.abs(diferencia) / precio, 6),
+        acciones,
         precio,
         monto: redondear(Math.abs(diferencia), 2),
       });
