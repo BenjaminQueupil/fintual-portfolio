@@ -24,7 +24,7 @@ export class Portfolio {
 
   constructor(asignacion: Asignacion[]) {
     const suma = asignacion.reduce((total, a) => total + a.peso, 0);
-    if (asignacion.some((a) => a.peso < 0) || Math.abs(suma - 1) > 1e-9) {
+    if (asignacion.some((a) => !Number.isFinite(a.peso) || a.peso < 0) || Math.abs(suma - 1) > 1e-9) {
       throw new Error(`Los pesos deben ser positivos y sumar 1, suman ${suma}`);
     }
     const simbolos = new Set(asignacion.map((a) => a.accion.simbolo));
