@@ -39,4 +39,4 @@ Para cada acción, la orden es **lo que debería tener (total × peso) menos lo 
 - `rebalance(montoMinimo)` ignora las diferencias menores a ese monto. Si no se pasa, ignora las de menos de 1 centavo.
 - `rebalance()` no modifica el portafolio, solo devuelve las órdenes.
 
-Hecho con apoyo de Claude (Claude Code). Conversación: [CONVERSACION_LLM.md](CONVERSACION_LLM.md)
+Conversación: [CONVERSACION_LLM.md](CONVERSACION_LLM.md)
